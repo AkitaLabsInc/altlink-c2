@@ -2,13 +2,13 @@
 
 > AltLink C2 is a low-bandwidth auxiliary LoRa link for uncrewed aircraft by Akita Labs Inc. It carries encrypted MAVLink telemetry and authenticated Return-to-Launch and Land requests.
 
-The 0.2.0 reference package includes a browser ground control station, a portable C++17 core, ESP32 companion firmware, native ALR1 modem firmware, a Linux companion example and signed provisioning tools. Meshtastic and MeshCore are optional radio backends.
+The 0.2.0 reference package includes a browser ground control station, a portable C++17 core, aircraft companion firmware, native ALR1 modem firmware, a Linux companion example and signed provisioning tools. Meshtastic and MeshCore are optional radio backends.
 
 The aircraft flight controller retains responsibility for flight mode execution and primary failsafes. The simulator exercises ground station workflows in software. Installed-system radio range, latency and named-autopilot hardware qualification remain open. Evaluation and OEM deployment require a written commercial license.
 
 ## Product information
 
-- [AltLink C2 product overview](https://akitalabsinc.github.io/altlink-c2/#overview): Off-grid telemetry, recovery requests and message protection.
+- [AltLink C2 capabilities](https://akitalabsinc.github.io/altlink-c2/#overview): Off-grid telemetry, recovery requests and message protection.
 - [Ground station screenshots](https://akitalabsinc.github.io/altlink-c2/#console): Fleet and recovery request views from the fake-radio simulator.
 - [OEM integration](https://akitalabsinc.github.io/altlink-c2/#integration): Reference components, supported transports and evaluation scope.
 - [Akita Labs Inc.](https://akitalabs.ca/): Software publisher and commercial licensor, based in Niagara Falls, Ontario, Canada.

@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://akitalabsinc.github.io/altlink-c2/">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="preload" href="./assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/site.css?v=2">
   <script src="./assets/site.js" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_CA">
@@ -75,7 +75,7 @@
           "Authenticated Return-to-Launch and Land requests",
           "Browser-based ground control station",
           "Native ALR1 with optional Meshtastic and MeshCore backends",
-          "Portable C++17 core and ESP32 reference firmware"
+          "Portable C++17 core and aircraft companion firmware"
         ],
         "keywords": "LoRa, UAV telemetry, MAVLink, auxiliary link, OEM integration"
       }
@@ -91,11 +91,6 @@
         <img src="./assets/altlink-mark.webp" width="144" height="89" alt="">
         <span>AltLink <b>C2</b></span>
       </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#overview">Overview</a>
-        <a href="#console">Ground station</a>
-        <a href="#integration">OEM integration</a>
-      </nav>
       <a class="button button-dark header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -104,7 +99,6 @@
     <section class="hero" aria-labelledby="hero-title">
       <img class="hero-image" src="./assets/altlink-field-hero.webp" width="1536" height="1024" alt="" fetchpriority="high">
       <div class="wrap hero-content">
-        <p class="section-label hero-label">AltLink C2 <span aria-hidden="true"></span> Akita Labs Inc.</p>
         <h1 id="hero-title">A backup link for <em>uncrewed aircraft.</em></h1>
         <p class="hero-intro">Keep essential telemetry and recovery requests moving over a low-bandwidth LoRa link when the primary connection or cellular coverage drops.</p>
         <div class="hero-actions">
@@ -114,29 +108,9 @@
       </div>
     </section>
 
-    <div class="spec-band">
-      <dl class="wrap quick-specs">
-        <div>
-          <dt>Radio transport</dt>
-          <dd>LoRa <span>·</span> Native ALR1</dd>
-        </div>
-        <div>
-          <dt>Aircraft interface</dt>
-          <dd>MAVLink</dd>
-        </div>
-        <div>
-          <dt>Reference release</dt>
-          <dd>Version 0.2.0</dd>
-        </div>
-      </dl>
-    </div>
-
     <section class="wrap section" id="overview" aria-labelledby="overview-title">
       <div class="section-heading">
-        <div>
-          <p class="section-label">Overview</p>
-          <h2 id="overview-title">A second path for essential data</h2>
-        </div>
+        <h2 id="overview-title">A second path for essential data</h2>
         <p>AltLink C2 gives UAV teams a separate radio path for position, health and recovery requests. It is designed for bandwidth-constrained operations such as infrastructure inspection, remote mapping and field research.</p>
       </div>
       <div class="capabilities">
@@ -153,7 +127,7 @@
         <article>
           <span class="feature-icon icon-lock" aria-hidden="true"><i></i></span>
           <h3>Protected messages</h3>
-          <p>The reference implementation uses AES-GCM authenticated encryption, replay protection and signed key provisioning for ESP32 companions.</p>
+          <p>The reference implementation uses AES-GCM authenticated encryption, replay protection and signed key provisioning for aircraft companions.</p>
         </article>
       </div>
     </section>
@@ -161,10 +135,7 @@
     <section class="console-section" id="console" aria-labelledby="console-title">
       <div class="wrap section">
         <div class="section-heading">
-          <div>
-            <p class="section-label">Ground station</p>
-            <h2 id="console-title">Aircraft telemetry in one view</h2>
-          </div>
+          <h2 id="console-title">Aircraft telemetry in one view</h2>
           <p>The browser console shows aircraft tracks, the selected aircraft’s telemetry and recovery request acknowledgements. These screenshots were captured from AltLink C2’s built-in fake-radio simulator.</p>
         </div>
 
@@ -199,16 +170,13 @@
     <section class="integration-section" id="integration" aria-labelledby="integration-title">
       <div class="wrap section">
         <div class="section-heading">
-          <div>
-            <p class="section-label">OEM integration</p>
-            <h2 id="integration-title">From ground station to flight controller</h2>
-          </div>
-          <p>Evaluate the reference software with the built-in simulator. The evaluation SDK includes a portable C++17 core, ESP32 companion firmware and a Linux companion example for integrators.</p>
+          <h2 id="integration-title">From ground station to flight controller</h2>
+          <p>Evaluate the reference software with the built-in simulator. The evaluation SDK includes a portable C++17 core, aircraft companion firmware and a Linux companion example for integrators.</p>
         </div>
         <ol class="link-path" aria-label="Auxiliary link path">
           <li><strong>Ground station</strong><span>Browser console and ground radio</span></li>
           <li><strong>LoRa radio link</strong><span>Native ALR1 by default</span></li>
-          <li><strong>Aircraft companion</strong><span>Reference ESP32 firmware</span></li>
+          <li><strong>Aircraft companion</strong><span>Relays telemetry and recovery requests</span></li>
           <li><strong>Flight controller</strong><span>MAVLink interface</span></li>
         </ol>
         <div class="integration-details">
@@ -226,10 +194,7 @@
     </section>
 
     <section class="wrap section faq-section" id="faq" aria-labelledby="faq-title">
-      <div>
-        <p class="section-label">FAQ</p>
-        <h2 id="faq-title">Common questions</h2>
-      </div>
+      <h2 id="faq-title">Common questions</h2>
       <div class="faq-list">
         <details>
           <summary>What is AltLink C2?</summary>
@@ -253,7 +218,6 @@
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <div>
-          <p class="section-label">Contact</p>
           <h2 id="contact-title">Evaluate AltLink C2</h2>
           <p>Tell Akita Labs about your aircraft platform, flight controller and operating environment to discuss evaluation and integration.</p>
         </div>

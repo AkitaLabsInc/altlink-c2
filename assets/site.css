@@ -54,7 +54,7 @@ section[id] { scroll-margin-top: 24px; }
 .header-inner {
   min-height: 72px;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 28px;
 }
@@ -71,9 +71,7 @@ section[id] { scroll-margin-top: 24px; }
 }
 .brand img { width: 49px; height: auto; }
 .brand b { font-weight: 700; color: #235d53; }
-.main-nav { display: flex; align-items: center; gap: clamp(22px, 3.2vw, 46px); }
-.main-nav a { color: #324841; text-decoration: none; font-size: .875rem; font-weight: 580; }
-.main-nav a:hover, .footer-links a:hover, .footer-bottom a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.footer-links a:hover, .footer-bottom a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
 .header-contact { justify-self: end; }
 
 .button {
@@ -124,23 +122,6 @@ section[id] { scroll-margin-top: 24px; }
     linear-gradient(0deg, #0a211f60, transparent 45%);
 }
 .hero-content { padding-block: 78px 86px; }
-.section-label {
-  color: var(--green);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-weight: 600;
-  font-size: .77rem;
-  line-height: 1.5;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.hero-label {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  color: #d2f6e1;
-  margin-bottom: 23px;
-}
-.hero-label span { width: 4px; height: 4px; border-radius: 50%; background: var(--mint); }
 .hero h1 {
   font-size: clamp(3.6rem, 6.45vw, 6rem);
   font-weight: 630;
@@ -158,22 +139,6 @@ section[id] { scroll-margin-top: 24px; }
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 
-.spec-band { background: #e7eee5; border-bottom: 1px solid #d5dfd5; }
-.quick-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.quick-specs div { padding: 22px 0; }
-.quick-specs div + div { padding-inline-start: clamp(20px, 3vw, 42px); border-left: 1px solid #d2ded3; }
-.quick-specs dt {
-  margin-bottom: 4px;
-  color: #456356;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: .69rem;
-  text-transform: uppercase;
-  letter-spacing: .09em;
-  font-weight: 650;
-}
-.quick-specs dd { font-size: .95rem; font-weight: 660; line-height: 1.35; }
-.quick-specs dd span { color: #518572; padding-inline: 2px; }
-
 .section { padding-block: clamp(64px, 7.2vw, 104px); }
 .section-heading {
   display: grid;
@@ -184,7 +149,6 @@ section[id] { scroll-margin-top: 24px; }
 }
 h2 {
   max-width: 18ch;
-  margin-top: 9px;
   font-size: clamp(2.1rem, 4.1vw, 4rem);
   font-weight: 645;
   letter-spacing: -.066em;
@@ -259,7 +223,6 @@ h3 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.045em; font-weight:
 .map-credit { margin: 10px 3px 2px; color: var(--muted); font-size: .74rem; line-height: 1.5; }
 
 .integration-section { background: var(--pine); color: #f1f8f3; }
-.integration-section .section-label { color: var(--mint); }
 .integration-section .section-heading > p, .integration-details p { color: #c6dbd0; }
 .link-path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; padding: 0; list-style: none; }
 .link-path li {
@@ -327,9 +290,7 @@ h3 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.045em; font-weight:
 .footer-bottom a { text-decoration: none; }
 
 @media (max-width: 760px) {
-  .header-inner { grid-template-columns: 1fr auto; column-gap: 10px; row-gap: 0; padding-block: 11px 4px; min-height: 0; }
-  .main-nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: 12px; margin-top: 8px; border-top: 1px solid var(--line); }
-  .main-nav a { padding-block: 11px; }
+  .header-inner { gap: 10px; min-height: 64px; }
   .hero { min-height: 570px; align-items: end; background: #071b18; }
   .hero-image { height: 67%; object-position: 86% 48%; }
   .hero::after { background: linear-gradient(0deg, #071b18 30%, #071b18ec 40%, #0a211c75 62%, #0a211c12 90%); }
@@ -351,11 +312,6 @@ h3 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.045em; font-weight:
   .button { min-height: 44px; padding-inline: 12px; gap: 9px; }
   .hero .button { font-size: .79rem; }
   .hero-actions { gap: 7px; }
-  .quick-specs div { padding-block: 15px; }
-  .quick-specs div + div { padding-inline-start: 8px; }
-  .quick-specs dt { font-size: .54rem; letter-spacing: .045em; }
-  .quick-specs dd { font-size: .76rem; }
-  .quick-specs dd span { padding-inline: 0; }
   .gallery-tabs button { padding-inline: 10px; font-size: .76rem; }
   .screen figcaption { align-items: start; flex-direction: column; }
   .link-path { grid-template-columns: 1fr; gap: 19px; }
