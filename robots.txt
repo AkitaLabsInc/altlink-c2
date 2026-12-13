@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akitalabsinc.github.io/altlink-c2/sitemap.xml

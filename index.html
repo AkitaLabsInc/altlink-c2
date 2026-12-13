@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AltLink C2 | Backup Drone Telemetry over LoRa | Akita Labs</title>
+  <meta name="description" content="AltLink C2 is a low-bandwidth LoRa backup link for UAV telemetry and authenticated Return-to-Launch and Land requests. Explore the ground station and OEM SDK.">
+  <meta name="keywords" content="AltLink C2, UAV backup link, drone telemetry, LoRa drone telemetry, MAVLink, OEM integration, ground control station, Akita Labs">
+  <meta name="author" content="Akita Labs Inc.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f6f7f2">
+  <link rel="canonical" href="https://akitalabsinc.github.io/altlink-c2/">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="preload" href="./assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="AltLink C2 by Akita Labs">
+  <meta property="og:title" content="AltLink C2 | A backup link for uncrewed aircraft">
+  <meta property="og:description" content="Off-grid MAVLink telemetry and authenticated recovery requests over a low-bandwidth LoRa link. Explore the AltLink C2 reference implementation.">
+  <meta property="og:url" content="https://akitalabsinc.github.io/altlink-c2/">
+  <meta property="og:image" content="https://akitalabsinc.github.io/altlink-c2/assets/altlink-social.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AltLink C2 by Akita Labs, with an inspection drone flying above forested mountain terrain">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AltLink C2 | Backup Drone Telemetry over LoRa">
+  <meta name="twitter:description" content="An auxiliary link for uncrewed aircraft with encrypted MAVLink telemetry, a browser ground station, and an OEM evaluation SDK.">
+  <meta name="twitter:image" content="https://akitalabsinc.github.io/altlink-c2/assets/altlink-social.jpg">
+  <meta name="twitter:image:alt" content="AltLink C2 by Akita Labs, with an inspection drone flying above forested mountain terrain">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://akitalabs.ca/#organization",
+        "name": "Akita Labs Inc.",
+        "url": "https://akitalabs.ca/",
+        "email": "info@akitalabs.ca",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "4551 Zimmerman Ave",
+          "addressLocality": "Niagara Falls",
+          "addressRegion": "ON",
+          "addressCountry": "CA"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://akitalabsinc.github.io/altlink-c2/#website",
+        "url": "https://akitalabsinc.github.io/altlink-c2/",
+        "name": "AltLink C2",
+        "inLanguage": "en-CA",
+        "publisher": {"@id": "https://akitalabs.ca/#organization"}
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://akitalabsinc.github.io/altlink-c2/#software",
+        "name": "AltLink C2",
+        "alternateName": "MeshSwarm",
+        "url": "https://akitalabsinc.github.io/altlink-c2/",
+        "description": "A low-bandwidth auxiliary LoRa link for MAVLink aircraft telemetry and authenticated Return-to-Launch and Land requests.",
+        "applicationCategory": "CommunicationApplication",
+        "softwareVersion": "0.2.0",
+        "publisher": {"@id": "https://akitalabs.ca/#organization"},
+        "screenshot": [
+          "https://akitalabsinc.github.io/altlink-c2/assets/gcs-overview.webp",
+          "https://akitalabsinc.github.io/altlink-c2/assets/gcs-recovery.webp"
+        ],
+        "featureList": [
+          "Encrypted aircraft position and health telemetry",
+          "Authenticated Return-to-Launch and Land requests",
+          "Browser-based ground control station",
+          "Native ALR1 with optional Meshtastic and MeshCore backends",
+          "Portable C++17 core and ESP32 reference firmware"
+        ],
+        "keywords": "LoRa, UAV telemetry, MAVLink, auxiliary link, OEM integration"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="AltLink C2 home">
+        <img src="./assets/altlink-mark.webp" width="144" height="89" alt="">
+        <span>AltLink <b>C2</b></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#console">Ground station</a>
+        <a href="#integration">OEM integration</a>
+      </nav>
+      <a class="button button-dark header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="./assets/altlink-field-hero.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="wrap hero-content">
+        <p class="section-label hero-label">AltLink C2 <span aria-hidden="true"></span> Akita Labs Inc.</p>
+        <h1 id="hero-title">A backup link for <em>uncrewed aircraft.</em></h1>
+        <p class="hero-intro">Keep essential telemetry and recovery requests moving over a low-bandwidth LoRa link when the primary connection or cellular coverage drops.</p>
+        <div class="hero-actions">
+          <a class="button button-mint" href="#console">View ground station <span aria-hidden="true">↘</span></a>
+          <a class="button button-outline" href="#integration">OEM evaluation <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="spec-band">
+      <dl class="wrap quick-specs">
+        <div>
+          <dt>Radio transport</dt>
+          <dd>LoRa <span>·</span> Native ALR1</dd>
+        </div>
+        <div>
+          <dt>Aircraft interface</dt>
+          <dd>MAVLink</dd>
+        </div>
+        <div>
+          <dt>Reference release</dt>
+          <dd>Version 0.2.0</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="wrap section" id="overview" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">Overview</p>
+          <h2 id="overview-title">A second path for essential data</h2>
+        </div>
+        <p>AltLink C2 gives UAV teams a separate radio path for position, health and recovery requests. It is designed for bandwidth-constrained operations such as infrastructure inspection, remote mapping and field research.</p>
+      </div>
+      <div class="capabilities">
+        <article>
+          <span class="feature-icon icon-signal" aria-hidden="true"><i></i></span>
+          <h3>Off-grid telemetry</h3>
+          <p>Receive aircraft position, altitude, attitude and battery state over a local radio path that can operate without cellular service.</p>
+        </article>
+        <article>
+          <span class="feature-icon icon-return" aria-hidden="true">↶</span>
+          <h3>Recovery requests</h3>
+          <p>Send authenticated Return-to-Launch (RTL) and Land requests. The aircraft’s flight controller executes supported flight modes and manages its own failsafes.</p>
+        </article>
+        <article>
+          <span class="feature-icon icon-lock" aria-hidden="true"><i></i></span>
+          <h3>Protected messages</h3>
+          <p>The reference implementation uses AES-GCM authenticated encryption, replay protection and signed key provisioning for ESP32 companions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="console-section" id="console" aria-labelledby="console-title">
+      <div class="wrap section">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Ground station</p>
+            <h2 id="console-title">Aircraft telemetry in one view</h2>
+          </div>
+          <p>The browser console shows aircraft tracks, the selected aircraft’s telemetry and recovery request acknowledgements. These screenshots were captured from AltLink C2’s built-in fake-radio simulator.</p>
+        </div>
+
+        <div class="gallery" data-gallery>
+          <div class="gallery-tabs" role="tablist" aria-label="Ground station screenshots" hidden>
+            <button type="button" role="tab" id="fleet-tab" aria-controls="fleet-view" aria-selected="true">Fleet overview</button>
+            <button type="button" role="tab" id="recovery-tab" aria-controls="recovery-view" aria-selected="false" tabindex="-1">Recovery request</button>
+          </div>
+          <figure class="screen" id="fleet-view">
+            <a class="screen-image" href="./assets/gcs-overview.webp" aria-label="Open fleet overview screenshot at full size">
+              <img src="./assets/gcs-overview.webp" width="1440" height="800" loading="lazy" decoding="async" alt="AltLink C2 ground station with a simulated aircraft, position trail, altitude, battery and aircraft status.">
+            </a>
+            <figcaption>
+              <div><strong>Fleet overview</strong><span>Follow a simulated aircraft and review its telemetry on the map.</span></div>
+              <a href="./assets/gcs-overview.webp">View full size <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+          <figure class="screen" id="recovery-view">
+            <a class="screen-image" href="./assets/gcs-recovery.webp" aria-label="Open recovery request screenshot at full size">
+              <img src="./assets/gcs-recovery.webp" width="1440" height="800" loading="lazy" decoding="async" alt="AltLink C2 ground station showing a Return-to-Launch acknowledgement from the fake-radio simulator.">
+            </a>
+            <figcaption>
+              <div><strong>Recovery request</strong><span>The simulated Return-to-Launch request is acknowledged in the command ticker.</span></div>
+              <a href="./assets/gcs-recovery.webp">View full size <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+          <p class="map-credit">Basemap by Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, and the GIS user community.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="integration-section" id="integration" aria-labelledby="integration-title">
+      <div class="wrap section">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">OEM integration</p>
+            <h2 id="integration-title">From ground station to flight controller</h2>
+          </div>
+          <p>Evaluate the reference software with the built-in simulator. The evaluation SDK includes a portable C++17 core, ESP32 companion firmware and a Linux companion example for integrators.</p>
+        </div>
+        <ol class="link-path" aria-label="Auxiliary link path">
+          <li><strong>Ground station</strong><span>Browser console and ground radio</span></li>
+          <li><strong>LoRa radio link</strong><span>Native ALR1 by default</span></li>
+          <li><strong>Aircraft companion</strong><span>Reference ESP32 firmware</span></li>
+          <li><strong>Flight controller</strong><span>MAVLink interface</span></li>
+        </ol>
+        <div class="integration-details">
+          <article>
+            <h3>Radio and storage options</h3>
+            <p>Native ALR1 is the default transport. Meshtastic and MeshCore are optional radio backends that must be selected on both ends. The ground station supports encrypted telemetry history in PostgreSQL.</p>
+          </article>
+          <article>
+            <h3>Evaluation scope</h3>
+            <p>The reference package includes signed provisioning tools, integration guides and software test evidence. Hardware-in-the-loop qualification for named autopilot versions and installed-system RF measurements remain open.</p>
+          </article>
+        </div>
+        <a class="button button-mint" href="#contact">Discuss OEM evaluation <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="wrap section faq-section" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="section-label">FAQ</p>
+        <h2 id="faq-title">Common questions</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>What is AltLink C2?</summary>
+          <p>AltLink C2 is a low-bandwidth auxiliary command and telemetry link for uncrewed aircraft. It combines a browser ground station, radio transport and companion software to exchange essential MAVLink telemetry and high-level recovery requests.</p>
+        </details>
+        <details>
+          <summary>What does a command acknowledgement mean?</summary>
+          <p>An application acknowledgement indicates that the companion accepted or queued the request. Confirm the resulting flight mode and aircraft state separately. The flight controller remains responsible for carrying out the manoeuvre.</p>
+        </details>
+        <details>
+          <summary>Can I evaluate AltLink C2 without radio hardware?</summary>
+          <p>Yes. The built-in fake-radio mode simulates aircraft motion and command acknowledgements for ground station QA. An installed-system evaluation is needed to measure radio range, latency and link availability.</p>
+        </details>
+        <details>
+          <summary>How is AltLink C2 licensed?</summary>
+          <p>Akita Labs Inc. licenses the software commercially. Evaluation, OEM integration and production use require a written commercial agreement.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="section-label">Contact</p>
+          <h2 id="contact-title">Evaluate AltLink C2</h2>
+          <p>Tell Akita Labs about your aircraft platform, flight controller and operating environment to discuss evaluation and integration.</p>
+        </div>
+        <a class="button button-dark" href="mailto:info@akitalabs.ca?subject=AltLink%20C2%20OEM%20evaluation">Email Akita Labs <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="footer-brand" href="#top" aria-label="AltLink C2 home">
+          <img src="./assets/altlink-logo.webp" width="418" height="236" alt="Akita AltLink C2">
+        </a>
+        <address>
+          <strong>Akita Labs Inc.</strong>
+          <span>4551 Zimmerman Ave</span>
+          <span>Niagara Falls, Ontario, Canada</span>
+        </address>
+        <nav class="footer-links" aria-label="Akita Labs contact links">
+          <a href="https://akitalabs.ca">akitalabs.ca <span aria-hidden="true">↗</span></a>
+          <a href="mailto:info@akitalabs.ca">info@akitalabs.ca</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Akita Labs Inc.</p>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
